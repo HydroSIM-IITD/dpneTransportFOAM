@@ -1,0 +1,78 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2006                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     	dpneTransportFOAM;
+
+startFrom       	startTime;
+
+startTime       	0;
+
+stopAt          	endTime;
+
+endTime         	4;
+
+deltaT          	1e-4;
+
+writeControl    	adjustableRunTime;
+
+writeInterval   	0.2;
+
+purgeWrite      	0;
+
+writeFormat     	ascii;
+
+writePrecision  	6;
+
+writeCompression 	uncompressed;
+
+timeFormat      	general;
+
+timePrecision   	6;
+
+runTimeModifiable 	true;
+
+adjustTimeStep  	true;
+
+maxDeltaT       	1e-3;
+
+functions
+{
+    observationLocations
+    {
+        type            		probes;
+        functionObjectLibs 		("libsampling.so");
+        enabled         		true;
+        writeControl   			timeStep;
+        writeInterval  			10;
+        interpolationScheme 	cellPointFace;
+        probeLocations
+        (
+            (25 0.5 0.5)
+        );
+        fields
+        (
+           Cfs 
+           Csl
+           Cim
+           Sfs2
+           Ssl2
+           Sim2
+        );
+    }
+}
+
+// ************************************************************************* //

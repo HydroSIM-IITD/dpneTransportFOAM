@@ -1,0 +1,57 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2006                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location 	"0";
+    object      Cim;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -3 0 0 0 0 0];
+
+internalField   uniform 1e-8;
+
+boundaryField
+{
+	inflow
+    {
+        type            codedFixedValue;
+        value			uniform 0.0;
+        redirectType	inflowFixedValue_Cim;
+        
+        code
+        #{
+			const scalar tP = 0.5;
+			const scalar t = this->db().time().value();
+			scalar Cim_temp = 0.0;
+			if (t <= tP)
+			{
+				Cim_temp = 1.0;
+			}
+			else
+			{
+				Cim_temp = 0.0;
+			}
+			operator == (Cim_temp);
+		#};
+    }
+    outflow
+    {
+        type            fixedGradient;
+        gradient		uniform 0.0;
+    }
+    defaultFaces
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

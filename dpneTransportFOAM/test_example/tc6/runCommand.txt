@@ -1,0 +1,9 @@
+foamCleanTutorials
+
+foamCleanPolyMesh
+
+blockMesh > logMesh
+
+checkMesh > logCheckMesh
+
+dpneTransportFOAM > logSolution
